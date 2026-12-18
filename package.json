@@ -1,0 +1,1 @@
+{"name":"neuro","version":"1.0.0","private":true,"description":"Живая визуализация Claude Code с терминалом, только локально","dependencies":{"@lydell/node-pty":"^1.2.0-beta.19","@xterm/addon-fit":"^0.11.0","@xterm/xterm":"^6.0.0","butterchurn":"^2.6.7","butterchurn-presets":"^2.4.7","three":"^0.187.0","ws":"^8.23.3"}}

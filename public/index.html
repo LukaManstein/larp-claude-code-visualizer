@@ -1,0 +1,29 @@
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><title>Claude Code / Neuro</title>
+<meta name="viewport" content="width=device-width,initial-scale=1"><link rel="icon" href="data:,">
+<link rel="stylesheet" href="/vendor/xterm/css/xterm.css"><link rel="stylesheet" href="/style.css">
+<script type="importmap">{"imports":{"three":"/vendor/three/build/three.module.js","three/addons/":"/vendor/three/examples/jsm/"}}</script>
+</head><body>
+<header id="top"><b>CLAUDE CODE / <span id="title"></span></b><nav id="nav"></nav><select id="ses" data-tip="Какую сессию показывать"></select><span class="sp"></span>
+<button id="qwb" data-tip="Локальная модель: запуск, остановка, чат"><i id="qdot" class="dot"></i> QWEN</button><button id="limb" data-tip="Лимиты подписки и расход по моделям">ЛИМИТЫ</button><button id="pcb" data-tip="Процессор, видеокарта, память, диски, температуры">ПК</button>
+<button id="musb" data-tip="Spotify и любой плеер: что играет, кнопки, громкость">♪ МУЗЫКА</button><button id="langb" data-tip="Язык интерфейса: русский / английский">RU / EN</button><button id="palb" data-tip="Единая палитра для всех сцен, фона и окон (щёлкайте по кругу)">ПАЛИТРА</button><button id="ascb" data-tip="ASCII-визуализатор: музыка рисуется символами (клавиша B)">ASCII</button><button id="chatb" data-tip="Наш чат: запросы, ответы и шаги Claude в реальном времени">ЧАТ</button><button id="shotb" data-tip="Снимок экрана в окно (или Win+Shift+S, потом Ctrl+V на странице)">СНИМОК</button><button id="codeb" data-tip="Редактор: правки Claude печатаются в реальном времени">КОД</button><button id="filesb" data-tip="Открыть любой файл: картинки, музыку, видео, PDF, md">ФАЙЛЫ</button><button id="scenesb" data-tip="Открыть сцены 1-5 окнами плиткой">⧉ СЦЕНЫ</button><button id="tileb" data-tip="Разложить все окна сеткой">ПЛИТКА</button><button id="closeb" data-tip="Закрыть все окна">✕ ОКНА</button>
+<button id="auto" data-tip="Менять сцены по кругу">АВТО</button><button id="eco" data-tip="Меньше нагрузки на видеокарту">ЭКО</button><button id="tt" data-tip="Показать или скрыть терминалы">ТЕРМИНАЛЫ</button>
+<span id="model" class="dim lk" data-tip="Расход этой модели"></span><span id="clock"></span><span id="fps" class="dim"></span></header>
+<main><section id="left"><div id="stage"><canvas id="gl"></canvas><div id="scan"></div><div id="ret"></div><div id="labels"></div><div id="flash"></div><div id="wipe"></div>
+<div id="info"><div id="inf1"></div><div id="inf2"></div></div><div id="hud"></div><div id="ghost"></div><div id="wins"></div><div id="dock"></div></div>
+<div id="now" data-tip="Что Claude делает сейчас · щёлкните"><u>&gt;</u><i id="dot"></i><span id="nowt"></span><s></s><em id="nows"></em></div>
+<div id="hsplit" data-tip="Потяните, чтобы изменить высоту панелей"></div><div id="panels"></div></section><div id="split" data-tip="Потяните, чтобы изменить ширину"></div>
+<section id="right"><div id="bar"><span>&gt; claude</span><input id="cwd" list="cwds" spellcheck="false" placeholder="папка проекта"><datalist id="cwds"></datalist><button id="go" data-tip="Новое окно Claude Code в этой папке">+ CLAUDE</button><button id="goq" data-tip="Claude Code на локальном Qwen, лимиты не тратит">+ НА QWEN</button></div><div id="terms"></div></section></main>
+<div id="tip"></div>
+<script src="/vendor/xterm/lib/xterm.js"></script><script src="/vendor/fit/lib/addon-fit.js"></script><script src="/vendor/bc/lib/butterchurn.min.js"></script><script src="/vendor/bcp/lib/butterchurnPresets.min.js"></script><script src="/vendor/bcp/lib/butterchurnPresetsExtra.min.js"></script><script type="module">
+// язык: ?lang=ru|en, кнопка RU/EN или язык системы (русский — русская версия, иначе английская)
+const q = new URLSearchParams(location.search).get('lang'); if (q) localStorage.lang = q;
+const LANG = localStorage.lang || ((navigator.languages || [navigator.language]).some(l => /^ru/i.test(l)) ? 'ru' : 'en');
+if (LANG !== 'en') await import('/app.js'); else {
+  const [src, D] = await Promise.all([fetch('/app.js').then(r => r.text()), fetch('/i18n/en.json').then(r => r.json()).catch(() => ({}))]);
+  const RE = /[А-Яа-яЁё][^'"`<>{}\n\\=\[\]]*/g, TR = /[^А-Яа-яЁё.!?»)…]+$/, tr = s => s.replace(RE, m => { const t = m.replace(TR, '').trim(), v = D[t]; return v ? m.replace(t, v) : m; });
+  document.documentElement.lang = 'en'; const w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT); for (let n; (n = w.nextNode());) if (/[А-Яа-яЁё]/.test(n.nodeValue)) n.nodeValue = tr(n.nodeValue);
+  for (const e of document.querySelectorAll('[data-tip],[placeholder],[title]')) for (const k of ['data-tip', 'placeholder', 'title']) if (e.hasAttribute(k)) e.setAttribute(k, tr(e.getAttribute(k)));
+  await import(URL.createObjectURL(new Blob([tr(src)], { type: 'text/javascript' })));
+}
+</script>
+</body></html>
