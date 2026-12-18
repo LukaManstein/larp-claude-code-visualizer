@@ -1,10 +1,14 @@
 # Neuro LARP — Claude Code Visualizer
 
+![Neuro LARP demo: live music-reactive scenes of a Claude Code session](docs/demo.gif)
+
 **A sci-fi "hacker LARP" dashboard for [Claude Code](https://claude.com/claude-code):** watch your sessions as live 3D scenes that pulse to your music, run several Claude Code terminals side by side, and hand simple jobs to a **local LLM** (Qwen by default) — all in the browser, all on your own PC.
 
 > Make your coding session look like a movie. It costs **zero tokens**: the visuals are built from Claude Code's local logs, nothing is sent to any model.
 
 The interface is in **English by default** and switches to **Russian automatically** if your system language is Russian (or use the `RU / EN` button, or `?lang=en` / `?lang=ru`).
+
+![Full interface: scene, session HUD, frequencies, panels with events, files, agents, limits, music and hardware](docs/screenshot.png)
 
 ## Features
 
